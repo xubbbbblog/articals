@@ -1,4 +1,4 @@
-name: Build Blog from Discussions
+name: Sync Discussions
 on:
   discussion:
     types: [created, edited]
@@ -11,13 +11,13 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    - name: Cheakout
-      uses: actions/checkout@v4
-    - name: FetchDiscussions
-      uses: zhanyeye/discussions-to-blog-action@v1
+    steps: # 这一行必须有，且与 runs-on 对齐
+      - name: Checkout # 修正了拼写错误
+        uses: actions/checkout@v4
+      - name: FetchDiscussions
+        uses: zhanyeye/discussions-to-blog-action@v1
         with:
           categories: "Announcements, General"
           output_dir: "content/posts"
           branch: master
           commit_message: "Sync Discussions to Markdown"
-    

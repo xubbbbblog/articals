@@ -1,0 +1,23 @@
+name: Build Blog from Discussions
+on:
+  discussion:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    - name: Cheakout
+      uses: actions/checkout@v4
+    - name: FetchDiscussions
+      uses: zhanyeye/discussions-to-blog-action@v1
+        with:
+          categories: "Announcements, General"
+          output_dir: "content/posts"
+          branch: master
+          commit_message: "Sync Discussions to Markdown"
+    

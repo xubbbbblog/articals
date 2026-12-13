@@ -4,7 +4,7 @@ on:
     types: [created, edited]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
   discussions: read
@@ -16,7 +16,7 @@ jobs:
       - name: Checkout # 修正了拼写错误
         uses: actions/checkout@v4
       - name: FetchDiscussions
-        uses: zhanyeye/discussions-to-blog-action@v1
+        uses: zhanyeye/discussions-to-blog-action@v1.0.0
         with:
           categories: "Announcements, General"
           output_dir: "content/posts"

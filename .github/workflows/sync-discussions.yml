@@ -15,6 +15,9 @@ jobs:
     steps: # 这一行必须有，且与 runs-on 对齐
       - name: Checkout # 修正了拼写错误
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN }} 
+
       - name: FetchDiscussions
         uses: zhanyeye/discussions-to-blog-action@v1.0.0
         with:

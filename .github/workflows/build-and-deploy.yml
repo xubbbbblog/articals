@@ -24,9 +24,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.PAT_TOKEN }}
-      
+
       - name: Setup
         uses: actions/setup-node@v4
         with:
